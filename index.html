@@ -39,7 +39,7 @@
     -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:430px;margin:0 auto;background:var(--bg);min-height:100vh;overflow:hidden}
-  section{padding:36px 28px;text-align:center}
+  section{padding:30px 28px;text-align:center}
   section + section{border-top:1px solid var(--line)}
 
   .eyebrow{
@@ -60,27 +60,27 @@
   .photo img{width:100%;height:100%;object-fit:cover;display:block}
 
   /* ── 1. 커버 ── */
-  .cover{padding:72px 0 0;text-align:center}
+  .cover{padding:36px 0 0;text-align:center}
   .cover-date{
     font-family:var(--serif);font-weight:400;
     font-size:64px;line-height:1;letter-spacing:.02em;
   }
-  .cover-day{font-family:var(--serif);font-size:15px;letter-spacing:.35em;color:var(--sub);margin:14px 0 44px}
+  .cover-day{font-family:var(--serif);font-size:15px;letter-spacing:.35em;color:var(--sub);margin:10px 0 26px}
   .cover .photo{aspect-ratio:4/5;width:100%}
   .cover-names{
-    padding:28px 32px 36px;
+    padding:22px 32px 30px;
     display:flex;align-items:center;justify-content:center;gap:18px;
     font-size:18px;font-weight:500;
   }
   .cover-names small{font-size:13px;color:var(--muted);font-weight:400;margin-right:6px}
   .cover-names i{width:24px;height:1px;background:var(--ink);display:block}
-  .cover-info{font-size:14px;color:var(--sub);margin-top:-24px;padding:0 32px 0;line-height:1.9}
+  .cover-info{font-size:14px;color:var(--sub);margin-top:-20px;padding:0 32px 0;line-height:1.9}
 
   /* ── 2. 인사말 ── */
   .greeting p{font-size:15.5px;line-height:2.1;color:var(--ink);font-weight:300}
   /* 3열 정렬: 부모님 | 관계 | 이름 — 두 줄의 세로선이 맞도록 */
   .parents{
-    margin:28px auto 0;padding-top:24px;border-top:1px solid var(--line);
+    margin:24px auto 0;padding-top:20px;border-top:1px solid var(--line);
     display:grid;grid-template-columns:auto 2.4em auto;justify-content:center;
     align-items:baseline;column-gap:10px;row-gap:14px;font-size:15.5px;
   }
@@ -222,7 +222,7 @@
   }
 
   /* ── 7. 푸터 ── */
-  .closing{padding-bottom:36px}
+  .closing{padding-bottom:30px}
   .closing p{font-size:15px;line-height:2}
   .share{display:grid;gap:8px;margin-top:32px}
   .share button{
@@ -234,18 +234,27 @@
 
 
 
-  /* 오프닝 모션: 링크를 처음 열 때 커버가 차례로 나타남 (약 3초) */
-  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  /* 오프닝 모션: 글씨가 왼쪽에서 오른쪽으로 써지듯 나타남 */
   @keyframes track{from{opacity:0;letter-spacing:.9em}to{opacity:1;letter-spacing:.35em}}
   @keyframes unveil{from{clip-path:inset(0 0 100% 0);transform:scale(1.1)}to{clip-path:inset(0 0 0 0);transform:none}}
   @keyframes grow{from{width:0}to{width:24px}}
-  .cover-date{animation:rise 1.1s .15s cubic-bezier(.2,.7,.2,1) both}
-  .cover-day{animation:track 1.4s .45s cubic-bezier(.2,.7,.2,1) both}
-  .cover > .photo{animation:unveil 1.6s .8s cubic-bezier(.75,0,.2,1) both}
-  .cover-names{animation:rise 1s 2s cubic-bezier(.2,.7,.2,1) both}
-  .cover-names i{animation:grow .8s 2.3s ease both}
-  .cover-info{animation:rise 1s 2.3s cubic-bezier(.2,.7,.2,1) both}
-  @media (prefers-reduced-motion:reduce){.cover-date,.cover-day,.cover > .photo,.cover-names,.cover-names i,.cover-info{animation:none}}
+  @keyframes write{
+    from{-webkit-mask-position:100% 0;mask-position:100% 0}
+    to{-webkit-mask-position:0 0;mask-position:0 0}
+  }
+  .write{
+    -webkit-mask-image:linear-gradient(90deg,#000 42%,transparent 58%);mask-image:linear-gradient(90deg,#000 42%,transparent 58%);
+    -webkit-mask-size:260% 100%;mask-size:260% 100%;
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    animation:write var(--wd,1.4s) var(--wl,0s) cubic-bezier(.45,.05,.3,1) both;
+  }
+  .cover-date{--wd:1.5s;--wl:.2s}
+  .cover-day{animation:track 1.3s 1.5s cubic-bezier(.2,.7,.2,1) both}
+  .cover > .photo{animation:unveil 1.5s 1.9s cubic-bezier(.75,0,.2,1) both}
+  .cover-names{--wd:1.1s;--wl:3.2s}
+  .cover-names i{animation:grow .7s 4s ease both}
+  .cover-info{--wd:1.3s;--wl:3.9s}
+  @media (prefers-reduced-motion:reduce){.write,.cover-day,.cover > .photo,.cover-names i{animation:none;-webkit-mask-image:none;mask-image:none}}
 
   /* 연락하기 팝업 */
   .contact-btn{text-decoration:none}
@@ -293,11 +302,11 @@
 
   <!-- 1. 커버 -->
   <header class="cover">
-    <div class="cover-date">05.16</div>
+    <div class="cover-date write">05.16</div>
     <div class="cover-day">SUNDAY</div>
     <div class="photo">MAIN PHOTO</div>
-    <div class="cover-names"><span><small>신랑</small>홍정민</span><i></i><span><small>신부</small>정지윤</span></div>
-    <p class="cover-info">2027년 5월 16일 일요일 오후 1시 30분<br>라도무스 아트센터 루미니스홀</p>
+    <div class="cover-names write"><span><small>신랑</small>홍정민</span><i></i><span><small>신부</small>정지윤</span></div>
+    <p class="cover-info write">2027년 5월 16일 일요일 오후 1시 30분<br>라도무스 아트센터 루미니스홀</p>
   </header>
 
   <!-- 2. 인사말 -->
