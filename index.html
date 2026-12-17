@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>정민 ♥ 지윤 결혼합니다</title>
+<meta name="claude:search" content="심플하고 모던한 모바일 청첩장 페이지입니다. 예식 일시와 장소, 인사말, 달력과 D-day 카운트다운, 사진 갤러리, 오시는 길 약도, 계좌번호 복사, 연락하기와 공유 버튼이 있습니다. 오프화이트 바탕에 먹색 글씨의 미니멀한 디자인입니다.">
+<meta name="description" content="2027년 5월 16일 일요일 오후 1시 30분, 대전 라도무스 아트센터 루미니스홀">
+<!-- 카카오톡/문자 공유 미리보기 -->
+<meta property="og:title" content="정민 ♥ 지윤 결혼합니다">
+<meta property="og:description" content="2027.05.16 SUN 1:30 PM · 라도무스 아트센터 루미니스홀">
+<!-- <meta property="og:image" content="https://your-domain.com/og.jpg"> -->
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/400-italic.css">
+
+<style>
+  :root{
+    --bg:#FAF9F7;
+    --surface:#FFFFFF;
+    --ink:#1F1F1F;
+    --sub:#6B6B6B;
+    --muted:#A3A3A3;
+    --line:#E8E6E2;
+    --accent:#8C7B6B;      /* 포인트 컬러 하나만 */
+    --photo:#E9E5DF;
+    --serif:'Cormorant Garamond', 'Times New Roman', serif;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--sans);
+    background:#EDEBE7;
+    color:var(--ink);
+    line-height:1.7;
+    letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:430px;margin:0 auto;background:var(--bg);min-height:100vh;overflow:hidden}
+  section{padding:44px 28px;text-align:center}
+  section + section{border-top:1px solid var(--line)}
+
+  .eyebrow{
+    font-family:var(--serif);font-style:italic;
+    font-size:15px;letter-spacing:.12em;color:var(--accent);
+    margin-bottom:18px;
+  }
+  h2{font-size:20px;font-weight:600;letter-spacing:-0.02em;margin-bottom:24px}
+  p{font-size:15px;color:var(--sub)}
+
+  /* 사진 자리 — <img>로 교체하세요 */
+  .photo{
+    background:var(--photo);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-family:var(--serif);font-size:13px;letter-spacing:.2em;
+    overflow:hidden;
+  }
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* ── 1. 커버 ── */
+  .cover{padding:72px 0 0;text-align:center}
+  .cover-date{
+    font-family:var(--serif);font-weight:400;
+    font-size:64px;line-height:1;letter-spacing:.02em;
+  }
+  .cover-day{font-family:var(--serif);font-size:15px;letter-spacing:.35em;color:var(--sub);margin:14px 0 44px}
+  .cover .photo{aspect-ratio:4/5;width:100%}
+  .cover-names{
+    padding:32px 32px 40px;
+    display:flex;align-items:center;justify-content:center;gap:18px;
+    font-size:18px;font-weight:500;
+  }
+  .cover-names small{font-size:13px;color:var(--muted);font-weight:400;margin-right:6px}
+  .cover-names i{width:24px;height:1px;background:var(--ink);display:block}
+  .cover-info{font-size:14px;color:var(--sub);margin-top:-28px;padding:0 32px 20px;line-height:1.9}
+
+  /* ── 2. 인사말 ── */
+  .greeting p{font-size:15.5px;line-height:2.1;color:var(--ink);font-weight:300}
+  /* 3열 정렬: 부모님 | 관계 | 이름 — 두 줄의 세로선이 맞도록 */
+  .parents{
+    margin:36px auto 0;padding-top:32px;border-top:1px solid var(--line);
+    display:grid;grid-template-columns:auto 2.4em auto;justify-content:center;
+    align-items:baseline;column-gap:10px;row-gap:14px;font-size:15.5px;
+  }
+  .parents div{display:contents}
+  .parents span{color:var(--ink);text-align:right;font-weight:400}
+  .parents em{font-style:normal;color:var(--sub)}
+  .parents i{font-style:normal;font-size:12px;color:var(--muted);margin-right:4px;vertical-align:1px}
+  .parents small{color:var(--muted);font-size:13px;text-align:center}
+  .parents b{font-weight:600;font-size:16.5px;text-align:left;letter-spacing:.02em}
+  .contact-btn{
+    margin-top:28px;
+    display:inline-block;padding:12px 28px;
+    border:1px solid var(--line);border-radius:999px;background:var(--surface);
+    font:inherit;font-size:14px;color:var(--ink);cursor:pointer;
+  }
+
+  /* ── 3. 캘린더 ── */
+  .cal-head{font-size:15px;color:var(--sub);margin-bottom:20px}
+  .cal{
+    display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:20px 4px;
+  }
+  .cal .dow{font-size:12px;color:var(--muted);padding-bottom:10px}
+  .cal .d{font-size:14px;height:38px;display:flex;align-items:center;justify-content:center}
+  .cal .sun{color:#C0756B}
+  .cal .on span{
+    width:36px;height:36px;border-radius:50%;
+    background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;
+  }
+  .countdown{display:flex;justify-content:center;gap:10px;margin:28px 0 14px}
+  .countdown div{
+    width:62px;padding:12px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  }
+  .countdown b{display:block;font-family:var(--serif);font-size:26px;font-weight:400;line-height:1.1}
+  .countdown small{font-size:11px;color:var(--muted);letter-spacing:.1em}
+  .dday{font-size:14px;color:var(--sub)}
+  .dday strong{color:var(--accent);font-weight:600}
+
+  /* ── 4. 갤러리 ── */
+  .gallery{padding-left:16px;padding-right:16px}
+  /* 좌우 지그재그 사진 */
+  .zigzag{padding-left:20px;padding-right:20px}
+  .zz-item{display:flex;align-items:flex-end;gap:16px}
+  .zz-item + .zz-item{margin-top:12px}
+  .zz-item .photo{width:62%;aspect-ratio:4/5;border-radius:4px;flex-shrink:0}
+  .zz-item.right{justify-content:flex-end}
+  .zz-cap{flex:1;padding-bottom:6px;font-size:13.5px;color:var(--sub);line-height:1.6}
+  .zz-item.left .zz-cap{text-align:left}
+  .zz-item.right .zz-cap{text-align:right}
+  .zz-cap span{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);letter-spacing:.04em;line-height:1.2;margin-bottom:4px}
+
+  .gallery-swiper{
+    display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;
+  }
+  .gallery-swiper::-webkit-scrollbar{display:none}
+  .gallery-swiper .slide{flex:0 0 calc(50% - 3px);scroll-snap-align:start}
+  .gallery-swiper .slide:nth-child(odd){scroll-snap-align:start}
+  .gallery-swiper .slide:nth-child(even){scroll-snap-align:none}
+  .gallery-swiper .photo{aspect-ratio:3/4;border-radius:4px;font-size:12px}
+  .g-nav{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:22px}
+  .g-nav button{
+    width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;
+    position:relative;
+  }
+  .g-nav button::after{
+    content:'';position:absolute;top:50%;left:50%;width:7px;height:7px;
+    border-left:1.5px solid var(--sub);border-bottom:1.5px solid var(--sub);
+    transform:translate(-30%,-50%) rotate(45deg);
+  }
+  .g-nav .g-next::after{transform:translate(-70%,-50%) rotate(-135deg)}
+  .g-nav button:disabled{opacity:.35;cursor:default}
+  .g-page{font-family:var(--serif);font-size:15px;color:var(--sub);letter-spacing:.1em;min-width:48px;width:auto}
+  .g-page b{color:var(--ink);font-weight:400}
+
+  /* ── 5. 오시는 길 ── */
+  .venue-name{font-size:18px;font-weight:600;color:var(--ink)}
+  .venue-addr{font-size:14px;margin:6px 0 28px}
+  .venue-addr .tel{color:var(--sub);text-decoration:none}
+  .addr-copy{margin-left:6px;vertical-align:1px}
+  .map{aspect-ratio:4/3;border-radius:12px;margin:0 -8px;overflow:hidden;background:var(--photo);border:1px solid var(--line)}
+  .map{position:relative}
+  .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;filter:grayscale(.35);z-index:1}
+  /* 지도가 막힌 환경(미리보기 등)에서 보이는 대체 화면 */
+  .map-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--ink);
+    background:repeating-linear-gradient(0deg,transparent 0 39px,rgba(0,0,0,.04) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(0,0,0,.04) 39px 40px),var(--photo)}
+  .map-fallback svg{width:30px;height:30px;fill:var(--accent);margin-bottom:6px}
+  .map-fallback b{font-size:15px;font-weight:600}
+  .map-fallback span{font-size:13px;color:var(--sub)}
+  .map-fallback em{font-style:normal;font-size:12px;color:var(--accent);margin-top:10px;border-bottom:1px solid currentColor}
+
+  .route{
+    text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:22px 20px 8px;margin:0 -8px 28px;
+  }
+  .route-title{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.02em;margin-bottom:18px}
+  .route-line{list-style:none;position:relative}
+  .route-line::before{content:'';position:absolute;left:13px;top:14px;bottom:28px;width:1px;background:var(--line)}
+  .route-line li{display:flex;gap:14px;align-items:flex-start;padding-bottom:18px;position:relative}
+  .route-line .dot{
+    flex-shrink:0;width:27px;height:27px;border-radius:50%;
+    background:var(--bg);border:1px solid var(--line);color:var(--sub);
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;
+  }
+  .route-line .dot.sub{background:#3B7A57;border-color:#3B7A57;color:#fff}
+  .route-line .dot.bus{background:#3C64B1;border-color:#3C64B1;color:#fff}
+  .route-line .dot.goal{background:var(--ink);border-color:var(--ink);color:#fff}
+  .route-line b{display:block;font-size:14.5px;font-weight:600;line-height:1.5;padding-top:2px}
+  .route-line small{display:block;font-size:13px;color:var(--sub);line-height:1.6}
+  .map-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px -8px 28px}
+  .map-btns a{
+    padding:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);
+    font-size:13px;color:var(--ink);text-decoration:none;
+  }
+  .way{text-align:left;display:grid;gap:22px}
+  .way dt{font-size:14px;font-weight:600;margin-bottom:4px}
+  .way dd{font-size:14px;color:var(--sub);line-height:1.75}
+
+  /* ── 6. 마음 전하실 곳 ── */
+  .acc{border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:left;overflow:hidden}
+  .acc + .acc{margin-top:10px}
+  .acc summary{
+    list-style:none;cursor:pointer;padding:18px 20px;font-size:15px;font-weight:500;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary::after{content:'';width:8px;height:8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .2s;margin-top:-4px}
+  .acc[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+  .acc ul{list-style:none;border-top:1px solid var(--line)}
+  .acc li{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .acc li + li{border-top:1px solid var(--line)}
+  .acc .who{font-size:12px;color:var(--muted)}
+  .acc .num{font-size:14px;color:var(--ink)}
+  .copy{
+    flex-shrink:0;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);
+    font:inherit;font-size:12px;color:var(--sub);cursor:pointer;
+  }
+
+  /* ── 7. 푸터 ── */
+  .closing{padding-bottom:48px}
+  .closing p{font-size:15px;line-height:2}
+  .share{display:grid;gap:8px;margin-top:32px}
+  .share button{
+    padding:15px 0;border-radius:10px;font:inherit;font-size:15px;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  }
+  .share button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  footer{padding:28px;text-align:center;font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--muted)}
+
+
+  /* 연락하기 팝업 */
+  .contact-btn{text-decoration:none}
+  .c-modal{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center}
+  .c-modal:target,.c-modal.open{display:flex}
+  .c-dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+  .c-sheet{
+    position:relative;width:100%;max-width:430px;background:var(--bg);
+    border-radius:18px 18px 0 0;padding:22px 24px calc(28px + env(safe-area-inset-bottom));
+    animation:up .28s ease;max-height:85vh;overflow-y:auto;
+  }
+  @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .c-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .c-head b{font-size:17px;font-weight:600}
+  .c-close{width:32px;height:32px;position:relative}
+  .c-close::before,.c-close::after{content:'';position:absolute;left:8px;top:15px;width:16px;height:1.5px;background:var(--ink);transform:rotate(45deg)}
+  .c-close::after{transform:rotate(-45deg)}
+  .c-group{margin-top:18px}
+  .c-label{font-size:13px;color:var(--accent);font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .c-group ul{list-style:none}
+  .c-group li{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .c-role{width:44px;font-size:13px;color:var(--muted)}
+  .c-name{flex:1;font-size:15px}
+  .c-ic{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center}
+  .c-ic svg{width:16px;height:16px;fill:var(--sub)}
+
+  /* 토스트 */
+  .toast{
+    position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);
+    background:rgba(31,31,31,.92);color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;
+    opacity:0;transition:.25s;pointer-events:none;z-index:10;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* 스크롤 등장 */
+  /* 애니메이션은 스크립트가 정상 동작할 때만 적용 — 막힌 환경에서도 내용은 항상 보임 */
+  html.anim .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+  html.anim .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){html.anim .reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- 1. 커버 -->
+  <header class="cover">
+    <div class="cover-date">05.16</div>
+    <div class="cover-day">SUNDAY</div>
+    <div class="photo">MAIN PHOTO</div>
+    <div class="cover-names"><span><small>신랑</small>홍정민</span><i></i><span><small>신부</small>정지윤</span></div>
+    <p class="cover-info">2027년 5월 16일 일요일 오후 1시 30분<br>라도무스 아트센터 루미니스홀</p>
+  </header>
+
+  <!-- 2. 인사말 -->
+  <section class="greeting reveal" id="greeting">
+    <div class="eyebrow">Invitation</div>
+    <p>
+      서로 다른 길을 걸어온 두 사람이<br>
+      이제 같은 곳을 바라보며<br>
+      함께 걸어가려 합니다.<br><br>
+      귀한 걸음 하시어<br>
+      저희의 시작을 축복해 주시면<br>
+      더없는 기쁨으로 간직하겠습니다.
+    </p>
+    <div class="parents">
+      <div><span><i>父</i>홍이화 · <i>母</i>김정임<em>의</em></span><small>아들</small><b>홍정민</b></div>
+      <div><span><i>父</i>정동환 · <i>母</i>김지아<em>의</em></span><small>딸</small><b>정지윤</b></div>
+    </div>
+    <a class="contact-btn" href="#contact" id="contactOpen">연락하기</a>
+  </section>
+
+  <!-- 3. 캘린더 -->
+  <section class="reveal">
+    <div class="eyebrow">Wedding Day</div>
+    <div class="cal-head">2027년 5월 16일 일요일 오후 1시 30분</div>
+    <div class="cal" id="cal"><div class="dow sun">일</div><div class="dow">월</div><div class="dow">화</div><div class="dow">수</div><div class="dow">목</div><div class="dow">금</div><div class="dow">토</div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d">1</div><div class="d sun">2</div><div class="d">3</div><div class="d">4</div><div class="d">5</div><div class="d">6</div><div class="d">7</div><div class="d">8</div><div class="d sun">9</div><div class="d">10</div><div class="d">11</div><div class="d">12</div><div class="d">13</div><div class="d">14</div><div class="d">15</div><div class="d sun on"><span>16</span></div><div class="d">17</div><div class="d">18</div><div class="d">19</div><div class="d">20</div><div class="d">21</div><div class="d">22</div><div class="d sun">23</div><div class="d">24</div><div class="d">25</div><div class="d">26</div><div class="d">27</div><div class="d">28</div><div class="d">29</div><div class="d sun">30</div><div class="d">31</div></div>
+    <div class="countdown" id="countdown">
+      <div><b id="cd-d">0</b><small>DAYS</small></div>
+      <div><b id="cd-h">0</b><small>HOUR</small></div>
+      <div><b id="cd-m">0</b><small>MIN</small></div>
+      <div><b id="cd-s">0</b><small>SEC</small></div>
+    </div>
+    <p class="dday" id="dday">정민 ♥ 지윤의 결혼식이 <strong>2027년 5월 16일</strong>에 열립니다</p>
+  </section>
+
+  <!-- 4-1. 사진 좌우 지그재그 -->
+  <section class="zigzag">
+    <div class="eyebrow reveal">Our Moments</div>
+    <div class="zz-item left reveal">
+      <div class="photo">PHOTO</div>
+    </div>
+    <div class="zz-item right reveal">
+      <div class="photo">PHOTO</div>
+    </div>
+    <div class="zz-item left reveal">
+      <div class="photo">PHOTO</div>
+    </div>
+    <div class="zz-item right reveal">
+      <div class="photo">PHOTO</div>
+    </div>
+  </section>
+
+  <!-- 4-2. 갤러리 스와이퍼 -->
+  <section class="gallery reveal">
+    <div class="eyebrow">Gallery</div>
+    <!-- 한 화면에 좌·우 2장씩, 넘기면 다음 2장 -->
+    <div class="gallery-swiper" id="gallery">
+        <div class="slide"><div class="photo">01</div></div>
+        <div class="slide"><div class="photo">02</div></div>
+        <div class="slide"><div class="photo">03</div></div>
+        <div class="slide"><div class="photo">04</div></div>
+        <div class="slide"><div class="photo">05</div></div>
+        <div class="slide"><div class="photo">06</div></div>
+        <div class="slide"><div class="photo">07</div></div>
+        <div class="slide"><div class="photo">08</div></div>
+        <div class="slide"><div class="photo">09</div></div>
+        <div class="slide"><div class="photo">10</div></div>
+    </div>
+    <div class="g-nav">
+      <button class="g-prev" aria-label="이전 사진"></button>
+      <div class="g-page"><b>1</b> / 5</div>
+      <button class="g-next" aria-label="다음 사진"></button>
+    </div>
+  </section>
+
+  <!-- 5. 오시는 길 -->
+  <section class="reveal">
+    <div class="eyebrow">Location</div>
+    <div class="venue-name">라도무스 아트센터 루미니스홀</div>
+    <p class="venue-addr">
+      대전 유성구 동서대로 639 (원신흥동 578-6)<br>
+      <a class="tel" href="tel:0428235220">Tel. 042-823-5220</a>
+      <button class="copy addr-copy" data-copy="대전 유성구 동서대로 639">주소 복사</button>
+    </p>
+
+    <!-- 지도 카드: 누르면 네이버 지도로 이동 -->
+    <div class="map">
+      <a class="map-fallback" href="https://map.naver.com/p/search/%EB%9D%BC%EB%8F%84%EB%AC%B4%EC%8A%A4%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <b>라도무스 아트센터</b><span>대전 유성구 동서대로 639</span><em>지도 앱에서 보기</em>
+      </a>
+    </div>
+    <div class="map-btns">
+      <a href="https://map.naver.com/p/search/%EB%9D%BC%EB%8F%84%EB%AC%B4%EC%8A%A4%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">네이버지도</a>
+      <a href="https://map.kakao.com/link/search/%EB%9D%BC%EB%8F%84%EB%AC%B4%EC%8A%A4%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">카카오맵</a>
+      <a href="tmap://search?name=%EB%9D%BC%EB%8F%84%EB%AC%B4%EC%8A%A4%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0">티맵</a>
+    </div>
+
+    <!-- 약도: 대중교통 경로 -->
+    <div class="route">
+      <div class="route-title">약도 · 대중교통</div>
+      <ol class="route-line">
+        <li><span class="dot sub">1</span><div><b>유성온천역</b><small>대전 1호선 · 6번 출구</small></div></li>
+        <li><span class="dot bus">B</span><div><b>버스 106번 / 706번 승차</b><small>106번 흥도초 하차 · 706번 등기소/아이파크시티 하차</small></div></li>
+        <li><span class="dot">↗</span><div><b>목원대사거리</b><small>우측 방향으로 약 500m 도보</small></div></li>
+        <li><span class="dot goal">♥</span><div><b>라도무스 아트센터</b><small>주차타워 건물 8층 루미니스홀</small></div></li>
+      </ol>
+    </div>
+
+    <dl class="way">
+      <div><dt>자가용</dt><dd>내비게이션에 ‘라도무스 아트센터’ 또는 ‘동서대로 639’ 검색<br>유성IC → 구암역삼거리 → 유성온천역사거리 → 목원대사거리 (약 10분)</dd></div>
+      <div><dt>주차</dt><dd>라도무스 아트센터 내 지상 주차장 및 주차타워 이용<br>만차 시 현장 주차요원 안내에 따라 인근 제2·제3주차장 이용</dd></div>
+    </dl>
+  </section>
+
+  <!-- 6. 마음 전하실 곳 -->
+  <section class="reveal">
+    <div class="eyebrow">With Heart</div>
+    <h2>마음 전하실 곳</h2>
+    <details class="acc">
+      <summary>신랑측</summary>
+      <ul>
+        <li><div><div class="who">신랑 홍정민</div><div class="num">은행 000-000-000000</div></div><button class="copy" data-copy="은행 000000000000">복사</button></li>
+        <li><div><div class="who">아버지 홍이화</div><div class="num">은행 000-000-000000</div></div><button class="copy" data-copy="은행 000000000000">복사</button></li>
+        <li><div><div class="who">어머니 김정임</div><div class="num">은행 000-000-000000</div></div><button class="copy" data-copy="은행 000000000000">복사</button></li>
+      </ul>
+    </details>
+    <details class="acc">
+      <summary>신부측</summary>
+      <ul>
+        <li><div><div class="who">신부 정지윤</div><div class="num">은행 000-000-000000</div></div><button class="copy" data-copy="은행 000000000000">복사</button></li>
+        <li><div><div class="who">아버지 정동환</div><div class="num">은행 000-000-000000</div></div><button class="copy" data-copy="은행 000000000000">복사</button></li>
+        <li><div><div class="who">어머니 김지아</div><div class="num">은행 000-000-000000</div></div><button class="copy" data-copy="은행 000000000000">복사</button></li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- 7. 마무리 & 공유 -->
+  <section class="closing reveal">
+    <div class="eyebrow">Thank You</div>
+    <p>함께해 주시는 모든 분께<br>진심으로 감사드립니다.</p>
+    <div class="share">
+      <button class="primary" id="shareBtn">청첩장 공유하기</button>
+      <button id="linkBtn">링크 복사하기</button>
+    </div>
+  </section>
+
+  <footer>JEONGMIN &amp; JIYUN</footer>
+</main>
+
+
+<!-- 연락하기 팝업 (스크립트 없이도 #contact 로 열림) -->
+<div class="c-modal" id="contact" role="dialog" aria-modal="true" aria-labelledby="c-title">
+  <a class="c-dim" href="#greeting" aria-label="닫기"></a>
+  <div class="c-sheet">
+    <div class="c-head"><b id="c-title">연락하기</b><a class="c-close" href="#greeting" aria-label="닫기"></a></div>
+    <div class="c-group">
+      <div class="c-label">신랑측</div>
+      <ul>
+        <li><span class="c-role">신랑</span><span class="c-name">홍정민</span>
+          <a class="c-ic" href="tel:01000000000" aria-label="홍정민에게 전화"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+          <a class="c-ic" href="sms:01000000000" aria-label="홍정민에게 문자"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg></a></li>
+        <li><span class="c-role">아버지</span><span class="c-name">홍이화</span>
+          <a class="c-ic" href="tel:01000000000" aria-label="홍이화에게 전화"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+          <a class="c-ic" href="sms:01000000000" aria-label="홍이화에게 문자"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg></a></li>
+        <li><span class="c-role">어머니</span><span class="c-name">김정임</span>
+          <a class="c-ic" href="tel:01000000000" aria-label="김정임에게 전화"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+          <a class="c-ic" href="sms:01000000000" aria-label="김정임에게 문자"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="c-group">
+      <div class="c-label">신부측</div>
+      <ul>
+        <li><span class="c-role">신부</span><span class="c-name">정지윤</span>
+          <a class="c-ic" href="tel:01000000000" aria-label="정지윤에게 전화"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+          <a class="c-ic" href="sms:01000000000" aria-label="정지윤에게 문자"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg></a></li>
+        <li><span class="c-role">아버지</span><span class="c-name">정동환</span>
+          <a class="c-ic" href="tel:01000000000" aria-label="정동환에게 전화"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+          <a class="c-ic" href="sms:01000000000" aria-label="정동환에게 문자"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg></a></li>
+        <li><span class="c-role">어머니</span><span class="c-name">김지아</span>
+          <a class="c-ic" href="tel:01000000000" aria-label="김지아에게 전화"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+          <a class="c-ic" href="sms:01000000000" aria-label="김지아에게 문자"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // 스크롤 등장 애니메이션 (다른 스크립트와 분리해 먼저 실행)
+  (function(){
+    try{
+      const els = [...document.querySelectorAll('.reveal')];
+      document.documentElement.classList.add('anim');
+      let ticking = false;
+      function check(){
+        ticking = false;
+        const limit = window.innerHeight * 0.92;
+        for(const el of els){
+          if(!el.classList.contains('in') && el.getBoundingClientRect().top < limit) el.classList.add('in');
+        }
+      }
+      const onScroll = ()=>{ if(!ticking){ ticking = true; requestAnimationFrame(check); } };
+      addEventListener('scroll', onScroll, {passive:true});
+      addEventListener('resize', onScroll);
+      check();
+      setTimeout(check, 300);
+    }catch(e){ document.documentElement.classList.remove('anim'); }
+  })();
+</script>
+<script>
+  /* ===== 설정: 여기만 바꾸면 캘린더·카운트다운이 자동 반영됩니다 ===== */
+  const WEDDING = new Date(2027, 4, 16, 13, 30); // 월은 0부터 (4 = 5월)
+  const NAMES = '정민 ♥ 지윤';
+  // 공유·링크 복사에 쓸 주소 (청첩장을 올린 실제 주소로 바꾸세요)
+  const SHARE_URL = 'https://claude.ai/artifact/AuBeJ6RBcrk6JCGNcJCFmZ';
+
+  // 각 기능을 따로 실행 — 하나가 실패해도 나머지는 동작
+  function run(fn){ try{ fn(); }catch(e){ console.error(e); } }
+
+  // 토스트 안내
+  let tt;
+  function toast(msg){
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(()=>el.classList.remove('show'), 2000);
+  }
+
+  // 복사: 어떤 환경에서도 동작하도록 두 방식 모두 시도
+  function copyText(text){
+    let ok = false;
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly','');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+      ta.remove();
+    }catch(e){}
+    try{ if(navigator.clipboard) navigator.clipboard.writeText(text).catch(()=>{}); ok = ok || !!navigator.clipboard; }catch(e){}
+    return ok;
+  }
+
+  // 계좌·주소 복사
+  run(()=>{
+    document.querySelectorAll('.copy').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const ok = copyText(b.dataset.copy);
+        if(b.classList.contains('addr-copy')){
+          toast(ok ? '주소가 복사되었습니다' : '복사에 실패했어요. 길게 눌러 복사해 주세요');
+        } else {
+          const who = b.closest('li').querySelector('.who').textContent.trim();
+          toast(ok ? `${who}님 계좌번호가 복사되었습니다` : '복사에 실패했어요. 길게 눌러 복사해 주세요');
+        }
+      });
+    });
+  });
+
+  // 공유하기 / 링크 복사
+  run(()=>{
+    const url = SHARE_URL || location.href.split('#')[0];
+    document.getElementById('linkBtn').onclick = ()=>{
+      toast(copyText(url) ? '청첩장 링크가 복사되었습니다' : '복사에 실패했어요. 주소창의 링크를 복사해 주세요');
+    };
+    document.getElementById('shareBtn').onclick = async ()=>{
+      if(navigator.share){
+        try{
+          await navigator.share({title: NAMES + ' 결혼합니다', text: '2027년 5월 16일 일요일 오후 1시 30분, 라도무스 아트센터', url});
+          toast('청첩장을 공유했습니다');
+        }catch(e){
+          if(e && e.name === 'AbortError') return; // 사용자가 취소
+          toast(copyText(url) ? '공유 창을 열 수 없어 링크를 복사했습니다' : '공유에 실패했어요');
+        }
+      } else {
+        toast(copyText(url) ? '링크가 복사되었습니다. 원하는 곳에 붙여넣어 공유해 주세요' : '공유에 실패했어요');
+      }
+    };
+  });
+
+  // 연락하기 팝업 (스크립트가 있으면 화면 점프 없이 열고 닫기)
+  run(()=>{
+    const m = document.getElementById('contact');
+    const open = e=>{ e.preventDefault(); m.classList.add('open'); document.body.style.overflow='hidden'; };
+    const close = e=>{ e.preventDefault(); m.classList.remove('open'); document.body.style.overflow='';
+      if(location.hash === '#contact') history.replaceState(null,'',location.pathname+location.search); };
+    document.getElementById('contactOpen').addEventListener('click', open);
+    m.querySelectorAll('.c-dim,.c-close').forEach(el=>el.addEventListener('click', close));
+  });
+
+  // 캘린더 (HTML에 미리 그려져 있고, 날짜를 바꾸면 여기서 다시 그림)
+  run(()=>{
+    const cal = document.getElementById('cal');
+    const y = WEDDING.getFullYear(), m = WEDDING.getMonth(), day = WEDDING.getDate();
+    let html = ['일','월','화','수','목','금','토'].map((d,i)=>`<div class="dow${i===0?' sun':''}">${d}</div>`).join('');
+    const first = new Date(y,m,1).getDay(), last = new Date(y,m+1,0).getDate();
+    for(let i=0;i<first;i++) html += '<div class="d"></div>';
+    for(let d=1; d<=last; d++){
+      const dow = (first + d - 1) % 7;
+      const cls = ['d', dow===0?'sun':'', d===day?'on':''].join(' ').trim();
+      html += `<div class="${cls}">${d===day?`<span>${d}</span>`:d}</div>`;
+    }
+    cal.innerHTML = html;
+  });
+
+  // 카운트다운
+  run(()=>{
+    const $ = id=>document.getElementById(id);
+    function tick(){
+      const diff = WEDDING - new Date();
+      if(diff <= 0){
+        $('countdown').style.display='none';
+        $('dday').innerHTML = `${NAMES}의 결혼식이 <strong>진행되었습니다</strong>`;
+        return;
+      }
+      const s = Math.floor(diff/1000);
+      $('cd-d').textContent = Math.floor(s/86400);
+      $('cd-h').textContent = String(Math.floor(s%86400/3600)).padStart(2,'0');
+      $('cd-m').textContent = String(Math.floor(s%3600/60)).padStart(2,'0');
+      $('cd-s').textContent = String(s%60).padStart(2,'0');
+      $('dday').innerHTML = `${NAMES}의 결혼식이 <strong>${Math.ceil(diff/86400000)}일</strong> 남았습니다`;
+    }
+    tick(); setInterval(tick, 1000);
+  });
+
+  // 갤러리 스와이퍼 (외부 라이브러리 없이) — 좌·우 2장씩
+  run(()=>{
+    const el = document.getElementById('gallery');
+    const prev = document.querySelector('.g-prev'), next = document.querySelector('.g-next');
+    const pageEl = document.querySelector('.g-page');
+    const pages = Math.ceil(el.querySelectorAll('.slide').length / 2);
+    const cur = ()=>Math.min(pages-1, Math.max(0, Math.round(el.scrollLeft / (el.clientWidth + 6))));
+    const go = i=>{
+      i = Math.max(0, Math.min(pages-1, i));
+      const target = el.querySelectorAll('.slide')[i*2];
+      el.scrollTo({left: target.offsetLeft - el.offsetLeft, behavior:'smooth'});
+    };
+    const upd = ()=>{
+      const c = cur();
+      pageEl.innerHTML = `<b>${c+1}</b> / ${pages}`;
+      prev.disabled = c === 0; next.disabled = c === pages-1;
+    };
+    prev.addEventListener('click', ()=>go(cur()-1));
+    next.addEventListener('click', ()=>go(cur()+1));
+    el.addEventListener('scroll', ()=>requestAnimationFrame(upd), {passive:true});
+    // PC에서 마우스로 끌어 넘기기
+    let down=false, sx=0, sl=0;
+    el.addEventListener('mousedown', e=>{ down=true; sx=e.pageX; sl=el.scrollLeft; el.style.scrollSnapType='none'; });
+    addEventListener('mouseup', ()=>{
+      if(!down) return; down=false; el.style.scrollSnapType='';
+      const d = el.scrollLeft - sl, start = Math.round(sl / (el.clientWidth + 6));
+      go(start + (d > 40 ? 1 : d < -40 ? -1 : 0));
+    });
+    el.addEventListener('mousemove', e=>{ if(down){ e.preventDefault(); el.scrollLeft = sl - (e.pageX - sx); } });
+    upd();
+  });
+</script>
+</body>
+</html>
