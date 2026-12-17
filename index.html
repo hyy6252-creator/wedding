@@ -78,6 +78,21 @@
   .cover-shade{position:absolute;inset:0;background:
     linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.42) 24%,rgba(255,255,255,0) 44%),
     linear-gradient(0deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.55) 8%,rgba(255,255,255,0) 20%)}
+
+  /* 오프닝 봉투: 위/아래로 열림 */
+  .env{display:none;position:absolute;inset:0;z-index:6;pointer-events:none}
+  .gs .env{display:block}
+  .env i{position:absolute;left:0;right:0;display:block}
+  .env-top{top:0;bottom:0;background:linear-gradient(180deg,#F1EFEA 0%,#F7F6F2 100%);
+    clip-path:polygon(0 0,100% 0,100% 46%,50% 60%,0 46%)}
+  .env-bot{top:0;bottom:0;background:linear-gradient(180deg,#F4F2ED 40%,#ECE9E3 100%);
+    clip-path:polygon(0 46%,50% 60%,100% 46%,100% 100%,0 100%)}
+  .env-line{top:0;bottom:0;background:none;clip-path:none}
+  .env svg{position:absolute;inset:0;width:100%;height:100%}
+  .env-seal{position:absolute;left:50%;top:60%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;background:#8C9A90;color:#fff;
+    font-family:'Mrs Saint Delafield','Cormorant Garamond',serif;font-size:30px;line-height:1;
+    box-shadow:0 6px 16px rgba(60,70,64,.28), inset 0 0 0 3px rgba(255,255,255,.22)}
   .cover-text{position:absolute;left:0;right:0;top:max(24px,calc(env(safe-area-inset-top) + 4svh));padding:0 20px}
   @media (max-height:720px){.cover-line{display:none!important}}
   .cover-date{
@@ -413,6 +428,11 @@
   <!-- 1. 커버 -->
   <header class="cover" id="cover">
     <!-- 메인 사진은 아래 img 에 들어 있습니다(교체하려면 src 를 바꾸세요) -->
+    <div class="env" aria-hidden="true">
+      <i class="env-top"></i><i class="env-bot"></i>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,46 50,60 100,46" fill="none" stroke="rgba(140,154,144,.55)" stroke-width=".35" vector-effect="non-scaling-stroke"/></svg>
+      <b class="env-seal">J&amp;J</b>
+    </div>
     <div class="cover-img photo"><img src="cover.jpg" alt="홍정민, 정지윤" width="2400" height="3100" fetchpriority="high" decoding="async"></div>
     <div class="cover-shade"></div>
     <div class="cover-text">
@@ -643,33 +663,32 @@
         ['wheel','touchmove'].forEach(n=>removeEventListener(n,stop,{passive:false}));
         removeEventListener('keydown',keys);
       };
-      setTimeout(unlock, 9000);
+      setTimeout(unlock, 11000);
       const tl = gsap.timeline({defaults:{ease:'power2.out'}, onComplete:unlock});
       tl.timeScale(K);
       // 1) 포토카드처럼 작은 사진이 먼저 떠오르고 → 2) 화면 가득 펼쳐짐
-      const OFF = 2.0, CARD = '0 0 0 9px #fff, 0 18px 44px rgba(30,30,30,.16)';
-      tl.fromTo('.cover-img', {scale:.6, rotation:-3, y:50, opacity:0, borderRadius:6, boxShadow:CARD, transformOrigin:'50% 50%'},
-                              {scale:.6, rotation:-3, y:0, opacity:1, duration:1.0, ease:'power3.out'}, 0)
-        .to('.cover-img', {rotation:0, duration:.5, ease:'power2.inOut'}, 1.0)
-        .to('.cover-img', {scale:1, borderRadius:0, boxShadow:'0 0 0 0 #fff, 0 0 0 rgba(0,0,0,0)', duration:1.1, ease:'power3.inOut'}, 1.3)
-        .fromTo('.cover-img img', {scale:1.18}, {scale:1, duration:1.9, ease:'power3.out'}, 1.3)
+      const E = 1.6, OFF = E + 2.0, CARD = '0 0 0 9px #fff, 0 18px 44px rgba(30,30,30,.16)';
+      // 0) 봉투: 인장이 떠오르고 → 위/아래로 열림
+      tl.fromTo('.env-seal', {opacity:0, scale:.6}, {opacity:1, scale:1, duration:.6, ease:'back.out(1.6)'}, .1)
+        .to('.env-seal', {opacity:0, scale:.8, duration:.35, ease:'power2.in'}, .95)
+        .to('.env-top', {yPercent:-102, duration:1.1, ease:'power3.inOut'}, 1.1)
+        .to('.env-bot', {yPercent:102, duration:1.1, ease:'power3.inOut'}, 1.1)
+        .to('.env svg', {opacity:0, duration:.3}, 1.1)
+        .set('.env', {visibility:'hidden'}, E + 1.2)
+        .fromTo('.cover-img', {scale:.6, rotation:-3, y:50, opacity:0, borderRadius:6, boxShadow:CARD, transformOrigin:'50% 50%'},
+                              {scale:.6, rotation:-3, y:0, opacity:1, duration:1.0, ease:'power3.out'}, E - .2)
+        .to('.cover-img', {rotation:0, duration:.5, ease:'power2.inOut'}, E + .8)
+        .to('.cover-img', {scale:1, borderRadius:0, boxShadow:'0 0 0 0 #fff, 0 0 0 rgba(0,0,0,0)', duration:1.1, ease:'power3.inOut'}, E + 1.1)
+        .fromTo('.cover-img img', {scale:1.18}, {scale:1, duration:1.9, ease:'power3.out'}, E + 1.1)
         .fromTo('.cover-shade', {opacity:0}, {opacity:1, duration:1.2}, OFF-0.3)
-        // 날짜: 글자마다 왼쪽→오른쪽으로 쓰이듯 열리고 살짝 올라옴 (필기체 문구 뒤에)
-        .fromTo(date, {clipPath:'inset(-20% 100% -20% -6%)', y:14, opacity:0},
-                      {clipPath:'inset(-20% -10% -20% -6%)', y:0, opacity:1, duration:.6, stagger:.13, ease:'power1.inOut'}, 3.2+OFF)
-        // SUNDAY: 한 글자씩 타이핑
-        .fromTo(day, {opacity:0, y:8}, {opacity:1, y:0, duration:.5, stagger:.12}, '>-0.2')
+        // 문구들은 차례로 부드럽게 떠오름
+        .fromTo('.cover .sl.l1 .sw', {opacity:0, y:18}, {opacity:1, y:0, duration:.9, ease:'power2.out'}, OFF)
+        .fromTo('.cover .sl.l2 .sw', {opacity:0, y:18}, {opacity:1, y:0, duration:1.0, ease:'power2.out'}, OFF+.35)
+        .fromTo(date, {opacity:0, y:14}, {opacity:1, y:0, duration:.8, stagger:.04, ease:'power2.out'}, OFF+.8)
+        .fromTo(day, {opacity:0, y:10}, {opacity:1, y:0, duration:.7, stagger:.05}, OFF+1.1)
         .fromTo('.cover-line', {opacity:1, scaleX:0}, {scaleX:1, duration:.9, ease:'power3.inOut'}, '<.3')
         .fromTo('.cue', {opacity:0, y:10}, {opacity:1, y:0, duration:.8}, '>-0.2');
-      // 필기체: 펜 끝이 따라가며 한 줄씩 써지는 느낌
-      document.querySelectorAll('.cover .sl').forEach((el,i)=>{
-        const sw = el.querySelector('.sw'), pen = document.createElement('i'), d = i ? 2.0 : 1.0, t = OFF + 0.9 + (i ? 1.0 : 0);
-        pen.className = 'pen'; el.appendChild(pen);
-        tl.fromTo(sw, {clipPath:'inset(-30% 100% -30% -6%)'}, {clipPath:'inset(-30% -8% -30% -6%)', duration:d, ease:'power1.inOut'}, t)
-          .set(pen, {opacity:1}, t).fromTo(pen, {left:'0%'}, {left:'100%', duration:d, ease:'power1.inOut', immediateRender:false}, t)
-          .to(pen, {opacity:0, duration:.4}, t + d);
-        gsap.to(pen, {y:9, duration:.17/K, yoyo:true, repeat:Math.ceil(d/.17), ease:'sine.inOut', delay:t/K});
-      });
+      gsap.set(['.cover .sw', '.cover .ch'], {clipPath:'none'});
       // 가지: 줄기가 한 줄로 그려지고, 잎이 하나씩 펼쳐짐
       tl.fromTo('.br .stem', {strokeDashoffset:1}, {strokeDashoffset:0, duration:2.6, ease:'power2.inOut', stagger:.35}, 0.2)
         .fromTo('.br .lfs', {opacity:0, scale:.1, transformOrigin:'0% 50%'}, {opacity:1, scale:1, duration:.9, stagger:.09, ease:'power2.out'}, 0.7);
