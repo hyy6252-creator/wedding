@@ -60,21 +60,22 @@
   .photo img{width:100%;height:100%;object-fit:cover;display:block}
 
   /* ── 1. 커버 ── */
-  .cover{padding:36px 0 0;text-align:center}
+  .cover{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:max(28px,env(safe-area-inset-top)) 0 0;text-align:center}
   .cover-date{
     font-family:var(--serif);font-weight:400;
-    font-size:64px;line-height:1;letter-spacing:.02em;
+    font-size:64px;line-height:1.3;letter-spacing:.02em;padding:0 8px;
+    font-feature-settings:'lnum' 1;font-variant-numeric:lining-nums;
   }
-  .cover-day{font-family:var(--serif);font-size:15px;letter-spacing:.35em;color:var(--sub);margin:10px 0 26px}
-  .cover .photo{aspect-ratio:4/5;width:100%}
+  .cover-day{font-family:var(--serif);font-size:15px;letter-spacing:.35em;color:var(--sub);margin:2px 0 18px}
+  .cover > .photo{flex:1 1 auto;min-height:200px;width:100%}
   .cover-names{
-    padding:22px 32px 30px;
+    padding:20px 32px 8px;
     display:flex;align-items:center;justify-content:center;gap:18px;
     font-size:18px;font-weight:500;
   }
   .cover-names small{font-size:13px;color:var(--muted);font-weight:400;margin-right:6px}
   .cover-names i{width:24px;height:1px;background:var(--ink);display:block}
-  .cover-info{font-size:14px;color:var(--sub);margin-top:-20px;padding:0 32px 0;line-height:1.9}
+  .cover-info{font-size:14px;color:var(--sub);padding:0 32px max(26px,env(safe-area-inset-bottom));line-height:1.9}
 
   /* ── 2. 인사말 ── */
   .greeting p{font-size:15.5px;line-height:2.1;color:var(--ink);font-weight:300}
