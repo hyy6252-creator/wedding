@@ -233,6 +233,20 @@
   footer{padding:28px;text-align:center;font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--muted)}
 
 
+
+  /* 오프닝 모션: 링크를 처음 열 때 커버가 차례로 나타남 (약 3초) */
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes track{from{opacity:0;letter-spacing:.9em}to{opacity:1;letter-spacing:.35em}}
+  @keyframes unveil{from{clip-path:inset(0 0 100% 0);transform:scale(1.1)}to{clip-path:inset(0 0 0 0);transform:none}}
+  @keyframes grow{from{width:0}to{width:24px}}
+  .cover-date{animation:rise 1.1s .15s cubic-bezier(.2,.7,.2,1) both}
+  .cover-day{animation:track 1.4s .45s cubic-bezier(.2,.7,.2,1) both}
+  .cover > .photo{animation:unveil 1.6s .8s cubic-bezier(.75,0,.2,1) both}
+  .cover-names{animation:rise 1s 2s cubic-bezier(.2,.7,.2,1) both}
+  .cover-names i{animation:grow .8s 2.3s ease both}
+  .cover-info{animation:rise 1s 2.3s cubic-bezier(.2,.7,.2,1) both}
+  @media (prefers-reduced-motion:reduce){.cover-date,.cover-day,.cover > .photo,.cover-names,.cover-names i,.cover-info{animation:none}}
+
   /* 연락하기 팝업 */
   .contact-btn{text-decoration:none}
   .c-modal{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center}
